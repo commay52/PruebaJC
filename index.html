@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jcserigrafia — Cuadros Decorativos en Serigrafía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --papel: #f5f1e8;
+      --papel-oscuro: #eae4d5;
+      --tinta: #171717;
+      --tinta-suave: #55524c;
+      --acento-rojo: #d93829;
+      --acento-azul: #1e5aa8;
+      --acento-amarillo: #eab308;
+      --borde: rgba(23, 23, 23, 0.14);
+      --sombra-cuadro: 0 18px 35px -12px rgba(23, 23, 23, 0.22), 0 4px 10px -4px rgba(23, 23, 23, 0.12);
+      --sombra-flotante: 0 28px 60px -15px rgba(23, 23, 23, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--papel);
+      color: var(--tinta);
+      line-height: 1.6;
+      overflow-x: hidden;
+      /* Textura sutil tipo papel de algodón */
+      background-image:
+        radial-gradient(rgba(23, 23, 23, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(23, 23, 23, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Barra superior con marcas de registro serigráfico */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(245, 241, 232, 0.88);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--tinta);
+    }
+
+    /* Cruz de registro de serigrafía animada */
+    .registro-mark {
+      width: 26px;
+      height: 26px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .registro-mark {
+      transform: rotate(90deg);
+    }
+
+    .registro-mark::before,
+    .registro-mark::after {
+      content: "";
+      position: absolute;
+      background: var(--acento-rojo);
+      border-radius: 999px;
+    }
+
+    .registro-mark::before {
+      width: 100%;
+      height: 2px;
+    }
+
+    .registro-mark::after {
+      width: 2px;
+      height: 100%;
+    }
+
+    .registro-circulo {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--acento-azul);
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--tinta-suave);
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--tinta);
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--acento-rojo);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--tinta);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary {
+      background: var(--tinta);
+      color: var(--papel);
+      box-shadow: 4px 4px 0 var(--acento-rojo);
+    }
+
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--acento-rojo);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--tinta);
+    }
+
+    .btn-outline:hover {
+      background: var(--papel-oscuro);
+      transform: translateY(-2px);
+    }
+
+    /* Hero tipo muro de exhibición de cuadros */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--acento-rojo);
+      margin-bottom: 1rem;
+    }
+
+    .swatches {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .swatches span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .swatches .s1 { background: var(--acento-rojo); }
+    .swatches .s2 { background: var(--acento-azul); }
+    .swatches .s3 { background: var(--acento-amarillo); }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--acento-azul);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--tinta-suave);
+      max-width: 52ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Composición de cuadros flotantes en Hero */
+    .hero-stage {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+    }
+
+    .cuadro-marco {
+      background: #fffdf9;
+      padding: 14px;
+      border: 1px solid rgba(23, 23, 23, 0.16);
+      box-shadow: var(--sombra-cuadro);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .cuadro-passepartout {
+      background: #f8f5ee;
+      padding: 16px;
+      border: 1px solid rgba(23, 23, 23, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cuadro-passepartout img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cuadro-principal {
+      width: 74%;
+      aspect-ratio: 4 / 5;
+      transform: rotate(-2deg);
+      z-index: 2;
+    }
+
+    .cuadro-principal:hover {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow: var(--sombra-flotante);
+    }
+
+    .cuadro-principal:hover img {
+      transform: scale(1.04);
+    }
+
+    .cuadro-secundario {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      width: 46%;
+      aspect-ratio: 1 / 1;
+      transform: rotate(4deg);
+      z-index: 3;
+    }
+
+    .cuadro-secundario:hover {
+      transform: rotate(1deg) translateY(-6px);
+      box-shadow: var(--sombra-flotante);
+    }
+
+    .cuadro-secundario:hover img {
+      transform: scale(1.05);
+    }
+
+    .etiqueta-obra {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.78rem;
+      color: var(--tinta-suave);
+    }
+
+    .etiqueta-obra strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--tinta);
+    }
+
+    /* Secciones generales */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .section-header p {
+      max-width: 44ch;
+      color: var(--tinta-suave);
+      font-size: 0.95rem;
+    }
+
+    /* Filtros de catálogo */
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filtro-btn {
+      background: transparent;
+      border: 1px solid var(--borde);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--tinta);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filtro-btn:hover {
+      border-color: var(--tinta);
+      background: var(--papel-oscuro);
+    }
+
+    .filtro-btn.activo {
+      background: var(--tinta);
+      color: var(--papel);
+      border-color: var(--tinta);
+    }
+
+    /* Grilla de cuadros decorativos */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+    }
+
+    .cuadro-card {
+      background: #fffdf9;
+      padding: 16px;
+      border: 1px solid var(--borde);
+      box-shadow: var(--sombra-cuadro);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      cursor: pointer;
+    }
+
+    .cuadro-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra-flotante);
+    }
+
+    /* Efecto de registro de tinta al hacer hover */
+    .marco-interior {
+      background: #f7f4ec;
+      padding: 14px;
+      border: 1px solid rgba(23, 23, 23, 0.08);
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+
+    .marco-interior img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .marco-interior::after {
+      content: "VER CUADRO";
+      position: absolute;
+      inset: 14px;
+      background: rgba(23, 23, 23, 0.68);
+      color: #fffdf9;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .cuadro-card:hover .marco-interior::after {
+      opacity: 1;
+    }
+
+    .cuadro-card:hover .marco-interior img {
+      transform: scale(1.05);
+    }
+
+    .cuadro-info {
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .cuadro-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tinta-suave);
+    }
+
+    .cuadro-titulo {
+      font-size: 1.55rem;
+      line-height: 1.15;
+    }
+
+    .cuadro-pie {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--borde);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .precio {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .link-detalle {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--acento-azul);
+    }
+
+    /* Proceso de serigrafía */
+    .proceso-banda {
+      background: var(--papel-oscuro);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      max-width: none;
+    }
+
+    .proceso-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .proceso-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .paso-card {
+      background: var(--papel);
+      border: 1px solid var(--borde);
+      padding: 1.6rem;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .paso-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .paso-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--acento-rojo);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .paso-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .paso-card p {
+      font-size: 0.9rem;
+      color: var(--tinta-suave);
+    }
+
+    /* Contacto / Pedidos */
+    .pedido-box {
+      background: #fffdf9;
+      border: 1px solid var(--borde);
+      box-shadow: var(--sombra-cuadro);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--papel);
+      border: 1px solid rgba(23, 23, 23, 0.22);
+      border-radius: 2px;
+      color: var(--tinta);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--acento-azul);
+      box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.14);
+    }
+
+    .mensaje-confirmacion {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: #e9f5ee;
+      border-left: 4px solid #1e7e48;
+      color: #155732;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* Modal de inspección del cuadro */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 23, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-cuadro {
+      background: var(--papel);
+      max-width: 820px;
+      width: 100%;
+      padding: 2rem;
+      border: 1px solid var(--borde);
+      box-shadow: var(--sombra-flotante);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      position: relative;
+    }
+
+    .modal-cerrar {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--borde);
+      background: #fffdf9;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-marco {
+      background: #fffdf9;
+      padding: 14px;
+      border: 1px solid var(--borde);
+      box-shadow: var(--sombra-cuadro);
+    }
+
+    .modal-marco img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Animación reveal al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--borde);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--tinta-suave);
+    }
+
+    @media (max-width: 920px) {
+      .hero, .pedido-box, .modal-cuadro {
+        grid-template-columns: 1fr;
+      }
+      .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .proceso-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .galeria-grid, .proceso-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stage {
+        min-height: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="registro-mark" aria-hidden="true">
+          <span class="registro-circulo"></span>
+        </span>
+        <div>
+          <span class="brand-name">Jcserigrafia</span>
+          <span class="brand-tag">Cuadros Decorativos en Serigrafía</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#catalogo">Cuadros</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#encargos">Encargos</a>
+      </nav>
+      <a href="#encargos" class="btn btn-primary">Cotizar cuadro</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero con composición de cuadros decorativos -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="swatches">
+            <span class="s1"></span>
+            <span class="s2"></span>
+            <span class="s3"></span>
+          </span>
+          Ediciones estampadas a mano
+        </div>
+        <h1>Cuadros en serigrafía que visten tus <em>paredes</em> con carácter.</h1>
+        <p>
+          En <strong>Jcserigrafia</strong> diseñamos y estampamos cuadros decorativos sobre papel de alto gramaje y bastidor. Tintas firmes, colores vibrantes y piezas pensadas para salas, estudios y espacios con identidad.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Explorar colección</a>
+          <a href="#encargos" class="btn btn-outline">Pedir medida especial</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Exhibición de cuadros decorativos">
+        <div class="cuadro-marco cuadro-principal">
+          <div class="cuadro-passepartout">
+            <!-- REEMPLAZA ESTA URL POR LA FOTO DE TU CUADRO PRINCIPAL -->
+            <!-- <img src="https://placehold.co/600x750/e5dfd2/171717?text=Cuadro+Serigrafia+01" alt="Cuadro decorativo principal en serigrafía" /> -->
+		<img src="/imagenes/IMG1.jpg" alt="Cuadro decorativo principal en serigrafía" />
+          </div>
+          <div class="etiqueta-obra">
+            <strong>Solsticio Cromático</strong>
+            <span>40 × 50 cm</span>
+          </div>
+        </div>
+
+        <div class="cuadro-marco cuadro-secundario">
+          <div class="cuadro-passepartout">
+            <!-- REEMPLAZA ESTA URL POR LA FOTO DE TU SEGUNDO CUADRO -->
+            <img src="https://placehold.co/450x450/d9e2ec/1e5aa8?text=Detalle+Tinta" alt="Detalle de cuadro decorativo en serigrafía" />
+          </div>
+          <div class="etiqueta-obra">
+            <strong>Geometría I</strong>
+            <span>30 × 30 cm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de cuadros -->
+    <section id="catalogo">
+      <div class="section-header reveal">
+        <div>
+          <h2>Colección de Cuadros</h2>
+        </div>
+        <p>
+          Haz clic en cualquier cuadro para verlo en detalle, consultar medidas y solicitarlo. Imágenes genéricas listas para reemplazar por tus fotografías reales.
+        </p>
+      </div>
+
+      <div class="filtros reveal" role="group" aria-label="Filtrar cuadros por estilo">
+        <button class="filtro-btn activo" data-filtro="todos">Todos los cuadros</button>
+        <button class="filtro-btn" data-filtro="geometrico">Geométrico</button>
+        <button class="filtro-btn" data-filtro="botanico">Botánico</button>
+        <button class="filtro-btn" data-filtro="urbano">Urbano &amp; Tipografía</button>
+      </div>
+
+      <div class="galeria-grid" id="galeriaGrid"></div>
+    </section>
+
+    <!-- Proceso de taller -->
+    <section id="proceso" class="proceso-banda">
+      <div class="proceso-inner">
+        <div class="section-header reveal">
+          <div>
+            <h2>Cómo nace cada cuadro</h2>
+          </div>
+          <p>Cada pieza pasa por shablones, rasero y capas de tinta hasta lograr el acabado decorativo que buscas.</p>
+        </div>
+
+        <div class="proceso-grid">
+          <article class="paso-card reveal">
+            <div class="paso-num">01</div>
+            <h3>Boceto y separación</h3>
+            <p>Definimos composición, paletas de color y capas de tinta pensadas para lucir enmarcado.</p>
+          </article>
+          <article class="paso-card reveal">
+            <div class="paso-num">02</div>
+            <h3>Shablón y registro</h3>
+            <p>Revelamos las mallas y alineamos cada color con precisión para que los bordes queden limpios.</p>
+          </article>
+          <article class="paso-card reveal">
+            <div class="paso-num">03</div>
+            <h3>Estampado manual</h3>
+            <p>Pasamos el rasero capa por capa sobre papel grueso o soporte seleccionado, con secado cuidado.</p>
+          </article>
+          <article class="paso-card reveal">
+            <div class="paso-num">04</div>
+            <h3>Enmarcado y entrega</h3>
+            <p>Preparamos el cuadro listo para colgar y lo protegemos para que llegue intacto a tu espacio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de pedidos / cotización -->
+    <section id="encargos">
+      <div class="pedido-box reveal">
+        <div>
+          <div class="eyebrow">
+            <span class="swatches">
+              <span class="s1"></span>
+              <span class="s2"></span>
+              <span class="s3"></span>
+            </span>
+            Pedidos y personalizados
+          </div>
+          <h2 style="font-size: 2.4rem; line-height: 1.08; margin-bottom: 1rem;">
+            ¿Buscas un cuadro para un espacio específico?
+          </h2>
+          <p style="color: var(--tinta-suave); margin-bottom: 1.25rem;">
+            Cuéntanos qué cuadro te gustó, si necesitas dípticos o trípticos, o si deseas cambiar colores para combinar con tu sala u oficina.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--tinta-suave);">
+            <strong>Taller:</strong> Jcserigrafia · Cuadros decorativos en serigrafía.<br />
+            <em>Tip:</em> Puedes conectar este formulario a WhatsApp, correo o tu sistema de ventas cuando lo subas a tu hosting.
+          </p>
+        </div>
+
+        <form class="form-grid" id="formPedido">
+          <div>
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Valeria Mendoza" required />
+          </div>
+          <div>
+            <label for="contacto">Correo o WhatsApp</label>
+            <input type="text" id="contacto" name="contacto" placeholder="Ej. +52 272 000 0000 o correo@ejemplo.com" required />
+          </div>
+          <div>
+            <label for="cuadroSelect">Cuadro o tipo de encargo</label>
+            <select id="cuadroSelect" name="cuadro">
+              <option value="Solsticio Cromático">Solsticio Cromático (Geométrico)</option>
+              <option value="Hojas de Agave">Hojas de Agave (Botánico)</option>
+              <option value="Horizonte de Ciudad">Horizonte de Ciudad (Urbano &amp; Tipografía)</option>
+              <option value="Juego de 3 cuadros / Medida especial">Juego de cuadros / Medida especial</option>
+            </select>
+          </div>
+          <div>
+            <label for="notas">Detalles (tamaño, marco, colores)</label>
+            <textarea id="notas" name="notas" rows="3" placeholder="Ej. Quiero el cuadro en 50×70 cm con marco negro..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+          <div class="mensaje-confirmacion" id="msgConfirmacion">
+            ¡Listo! Registramos tu solicitud de cotización para <strong>Jcserigrafia</strong>.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para inspeccionar cuadro -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-cuadro" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar vista del cuadro">&times;</button>
+      <div class="modal-marco">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center; gap: 0.85rem;">
+        <span id="modalCategoria" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--acento-rojo); font-weight: 700;"></span>
+        <h3 id="modalTitulo" style="font-size: 2.2rem; line-height: 1.05;"></h3>
+        <p id="modalDesc" style="color: var(--tinta-suave); font-size: 0.95rem;"></p>
+        <p id="modalMedidas" style="font-size: 0.88rem; font-weight: 600;"></p>
+        <p id="modalPrecio" style="font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem;"></p>
+        <div style="margin-top: 0.75rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="#encargos" class="btn btn-primary" id="modalSolicitar">Solicitar este cuadro</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Jcserigrafia</strong> — Cuadros decorativos en serigrafía · Reemplaza las imágenes genéricas con las fotos de tus obras.</p>
+  </footer>
+
+  <script>
+    // Datos de ejemplo: reemplaza 'img' por las rutas o URLs de tus propios cuadros
+    const cuadros = [
+      {
+        id: 1,
+        titulo: "Solsticio Cromático",
+        categoria: "geometrico",
+        etiqueta: "Geométrico",
+        medidas: "40 × 50 cm · Papel algodón 300g + marco",
+        precio: "$850 MXN",
+        img: "https://placehold.co/600x750/f3ead8/d93829?text=Cuadro+01%0ASolsticio+Cromatico",
+        descripcion: "Composición de círculos y planos superpuestos estampados en 3 tintas serigráficas sobre fondo cálido."
+      },
+      {
+        id: 2,
+        titulo: "Hojas de Agave",
+        categoria: "botanico",
+        etiqueta: "Botánico",
+        medidas: "50 × 65 cm · Edición limitada",
+        precio: "$1,100 MXN",
+        img: "https://placehold.co/600x750/e6efe8/1e5aa8?text=Cuadro+02%0AHojas+de+Agave",
+        descripcion: "Estudio botánico estilizado con trazos limpios y contrastes ideales para salas o comedores."
+      },
+      {
+        id: 3,
+        titulo: "Horizonte de Ciudad",
+        categoria: "urbano",
+        etiqueta: "Urbano & Tipografía",
+        medidas: "40 × 50 cm · Tinta mate",
+        precio: "$920 MXN",
+        img: "https://placehold.co/600x750/e3e7ee/171717?text=Cuadro+03%0AHorizonte+Urbano",
+        descripcion: "Siluetas arquitectónicas y acentos gráficos inspirados en el ritmo visual de la ciudad."
+      },
+      {
+        id: 4,
+        titulo: "Tríptico Equilibrio",
+        categoria: "geometrico",
+        etiqueta: "Geométrico",
+        medidas: "3 piezas de 30 × 40 cm",
+        precio: "$1,650 MXN",
+        img: "https://placehold.co/600x750/fae8c8/171717?text=Cuadro+04%0ATriptico+Equilibrio",
+        descripcion: "Serie modular pensada para cubrir muros amplios con ritmo geométrico y toques de color."
+      },
+      {
+        id: 5,
+        titulo: "Jardín de Sombras",
+        categoria: "botanico",
+        etiqueta: "Botánico",
+        medidas: "35 × 45 cm · Listo para colgar",
+        precio: "$780 MXN",
+        img: "https://placehold.co/600x750/e9efe4/2b4c3f?text=Cuadro+05%0AJardin+de+Sombras",
+        descripcion: "Juego de luces y follaje en serigrafía que aporta calma visual a recámaras o estudios."
+      },
+      {
+        id: 6,
+        titulo: "Manifiesto de Taller",
+        categoria: "urbano",
+        etiqueta: "Urbano & Tipografía",
+        medidas: "40 × 50 cm · Tintas planas",
+        precio: "$890 MXN",
+        img: "https://placehold.co/600x750/f2e5e2/d93829?text=Cuadro+06%0AManifiesto+Taller",
+        descripcion: "Pieza tipográfica y gráfica con estética de taller serigráfico para espacios creativos."
+      }
+    ];
+
+    const galeriaGrid = document.getElementById("galeriaGrid");
+    const filtroBtns = document.querySelectorAll(".filtro-btn");
+
+    function renderCuadros(lista) {
+      galeriaGrid.innerHTML = "";
+      lista.forEach((cuadro, index) => {
+        const card = document.createElement("article");
+        card.className = "cuadro-card reveal visible";
+        card.style.transitionDelay = `${index * 60}ms`;
+        card.innerHTML = `
+          <div class="marco-interior">
+            <img src="${cuadro.img}" alt="${cuadro.titulo} - cuadro decorativo en serigrafía" loading="lazy" />
+          </div>
+          <div class="cuadro-info">
+            <div class="cuadro-meta">
+              <span>${cuadro.etiqueta}</span>
+              <span>Serigrafía</span>
+            </div>
+            <h3 class="cuadro-titulo">${cuadro.titulo}</h3>
+            <p style="font-size: 0.86rem; color: var(--tinta-suave);">${cuadro.medidas}</p>
+            <div class="cuadro-pie">
+              <span class="precio">${cuadro.precio}</span>
+              <span class="link-detalle">Ver detalle →</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => abrirModal(cuadro));
+        galeriaGrid.appendChild(card);
+      });
+    }
+
+    filtroBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filtroBtns.forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        const filtro = btn.dataset.filtro;
+        if (filtro === "todos") {
+          renderCuadros(cuadros);
+        } else {
+          renderCuadros(cuadros.filter((c) => c.categoria === filtro));
+        }
+      });
+    });
+
+    // Modal de inspección
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalCerrar = document.getElementById("modalCerrar");
+    const modalSolicitar = document.getElementById("modalSolicitar");
+    const cuadroSelect = document.getElementById("cuadroSelect");
+
+    function abrirModal(cuadro) {
+      document.getElementById("modalImg").src = cuadro.img;
+      document.getElementById("modalImg").alt = cuadro.titulo;
+      document.getElementById("modalCategoria").textContent = cuadro.etiqueta;
+      document.getElementById("modalTitulo").textContent = cuadro.titulo;
+      document.getElementById("modalDesc").textContent = cuadro.descripcion;
+      document.getElementById("modalMedidas").textContent = cuadro.medidas;
+      document.getElementById("modalPrecio").textContent = cuadro.precio;
+
+      // Sincroniza selección en el formulario si existe la opción
+      const existeOpcion = Array.from(cuadroSelect.options).some(opt => opt.value === cuadro.titulo);
+      if (existeOpcion) {
+        cuadroSelect.value = cuadro.titulo;
+      }
+
+      modalBackdrop.classList.add("abierto");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function cerrarModal() {
+      modalBackdrop.classList.remove("abierto");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    modalCerrar.addEventListener("click", cerrarModal);
+    modalSolicitar.addEventListener("click", cerrarModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) cerrarModal();
+    });
+
+    // Revelado suave al hacer scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Envío de formulario de cotización
+    const formPedido = document.getElementById("formPedido");
+    const msgConfirmacion = document.getElementById("msgConfirmacion");
+
+    formPedido.addEventListener("submit", (e) => {
+      e.preventDefault();
+      msgConfirmacion.style.display = "block";
+      formPedido.reset();
+    });
+
+    // Render inicial
+    renderCuadros(cuadros);
+  </script>
+</body>
+</html>
